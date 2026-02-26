@@ -1,0 +1,211 @@
+﻿<Page x:Class="PhoneDataGridApp.Pages.PhoneDetailsPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+      mc:Ignorable="d"
+      d:DesignHeight="500" d:DesignWidth="800"
+      Title="PhoneDetailsPage"
+      Background="White">
+
+    <Page.Resources>
+        <ControlTemplate x:Key="RoundButtonTemplate" TargetType="Button">
+            <Border Background="{TemplateBinding Background}"
+                    BorderBrush="{TemplateBinding BorderBrush}"
+                    BorderThickness="{TemplateBinding BorderThickness}"
+                    CornerRadius="25"
+                    Width="50"
+                    Height="50">
+                <ContentPresenter HorizontalAlignment="Center"
+                                  VerticalAlignment="Center"/>
+            </Border>
+        </ControlTemplate>
+    </Page.Resources>
+
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <Border Grid.Row="0" BorderBrush="#eee" BorderThickness="0,0,0,1" Padding="0,0,0,15">
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Left">
+                <Button x:Name="btnBack"
+                        Template="{StaticResource RoundButtonTemplate}"
+                        Background="#3498db"
+                        BorderBrush="Transparent"
+                        Foreground="White"
+                        FontSize="20"
+                        FontWeight="Bold"
+                        Content="←"
+                        ToolTip="Назад к списку"
+                        Click="BtnBack_Click"/>
+
+                <TextBlock Text="Детальная информация о телефоне"
+                           FontSize="18"
+                           FontWeight="SemiBold"
+                           Foreground="#2c3e50"
+                           VerticalAlignment="Center"
+                           Margin="20,0,0,0"/>
+            </StackPanel>
+        </Border>
+
+        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+            <Border BorderBrush="#ddd" BorderThickness="1" CornerRadius="5" Padding="25" Margin="0,15,0,0">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="300"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+
+                    <Border Grid.Column="0" 
+                            BorderBrush="#eee" 
+                            BorderThickness="1" 
+                            CornerRadius="5"
+                            Padding="10"
+                            Background="#fafafa">
+                        <StackPanel>
+                            <TextBlock Text="Фото устройства"
+                                       FontSize="14"
+                                       FontWeight="SemiBold"
+                                       Foreground="#7f8c8d"
+                                       Margin="0,0,0,10"
+                                       HorizontalAlignment="Center"/>
+
+                            <Border BorderBrush="#ddd" 
+                                    BorderThickness="1" 
+                                    CornerRadius="5"
+                                    Background="White"
+                                    Padding="10">
+                                <Image x:Name="imgPhone"
+                                       Width="250"
+                                       Height="250"
+                                       Stretch="Uniform"
+                                       Source="Images/no-image.png"/>
+                            </Border>
+
+                            <TextBlock x:Name="txtImagePath"
+                                       FontSize="11"
+                                       Foreground="#95a5a6"
+                                       Margin="0,10,0,0"
+                                       TextWrapping="Wrap"
+                                       HorizontalAlignment="Center"/>
+                        </StackPanel>
+                    </Border>
+
+                    <StackPanel Grid.Column="1" Margin="25,0,0,0">
+                        <TextBlock Text="Основная информация"
+                                   FontSize="16"
+                                   FontWeight="Bold"
+                                   Foreground="#2c3e50"
+                                   Margin="0,0,0,15"/>
+
+                        <Border Background="#f8f9fa" Padding="15" CornerRadius="5" Margin="0,0,0,10">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="150"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+
+                                <TextBlock Grid.Column="0" 
+                                           Text="Название модели:"
+                                           FontSize="14"
+                                           FontWeight="SemiBold"
+                                           Foreground="#7f8c8d"/>
+
+                                <TextBlock Grid.Column="1" 
+                                           x:Name="txtTitle"
+                                           FontSize="14"
+                                           FontWeight="Bold"
+                                           Foreground="#2c3e50"/>
+                            </Grid>
+                        </Border>
+
+                        <Border Background="#f8f9fa" Padding="15" CornerRadius="5" Margin="0,0,0,10">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="150"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+
+                                <TextBlock Grid.Column="0" 
+                                           Text="Производитель:"
+                                           FontSize="14"
+                                           FontWeight="SemiBold"
+                                           Foreground="#7f8c8d"/>
+
+                                <TextBlock Grid.Column="1" 
+                                           x:Name="txtCompany"
+                                           FontSize="14"
+                                           FontWeight="SemiBold"
+                                           Foreground="#2980b9"/>
+                            </Grid>
+                        </Border>
+
+                        <Border Background="#f8f9fa" Padding="15" CornerRadius="5" Margin="0,0,0,10">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="150"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+
+                                <TextBlock Grid.Column="0" 
+                                           Text="Цена:"
+                                           FontSize="14"
+                                           FontWeight="SemiBold"
+                                           Foreground="#7f8c8d"/>
+
+                                <TextBlock Grid.Column="1" 
+                                           x:Name="txtPrice"
+                                           FontSize="14"
+                                           FontWeight="Bold"
+                                           Foreground="#27ae60"/>
+                            </Grid>
+                        </Border>
+
+                        <Border Background="#f8f9fa" Padding="15" CornerRadius="5" Margin="0,0,0,10">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="150"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+
+                                <TextBlock Grid.Column="0" 
+                                           Text="Описание:"
+                                           FontSize="14"
+                                           FontWeight="SemiBold"
+                                           Foreground="#7f8c8d"/>
+
+                                <TextBlock Grid.Column="1" 
+                                           x:Name="txtDescription"
+                                           FontSize="14"
+                                           TextWrapping="Wrap"
+                                           Foreground="#34495e"/>
+                            </Grid>
+                        </Border>
+
+                        <Border Background="#f8f9fa" Padding="15" CornerRadius="5" Margin="0,0,0,10">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="150"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+
+                                <TextBlock Grid.Column="0" 
+                                           Text="ID в системе:"
+                                           FontSize="14"
+                                           FontWeight="SemiBold"
+                                           Foreground="#7f8c8d"/>
+
+                                <TextBlock Grid.Column="1" 
+                                           x:Name="txtId"
+                                           FontSize="14"
+                                           Foreground="#95a5a6"/>
+                            </Grid>
+                        </Border>
+                    </StackPanel>
+                </Grid>
+            </Border>
+        </ScrollViewer>
+    </Grid>
+</Page>
